@@ -89,13 +89,14 @@ function installFetch() {
     const response = await originalFetch(input, nextInit);
     const type = response.headers.get("content-type") || "";
     if (response.ok && type.includes("application/json")) {
-      response
-        .clone()
-        .json()
-        .then((data) => {
-          if (data && typeof data === "object") saveAccessToken(data.access_token);
-        })
-        .catch(() => {});
+      // Wait for the token to be saved before handing back the response,
+      // so a request made straight after login already carries it.
+      try {
+        const data = await response.clone().json();
+        if (data && typeof data === "object") saveAccessToken(data.access_token);
+      } catch {
+        /* not JSON after all */
+      }
     }
     return response;
   };
