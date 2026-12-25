@@ -1,60 +1,19 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import { AuthProvider } from './auth/AuthContext'
-import { useAuth } from './auth/useAuth'
-import ProtectedRoute from './components/ProtectedRoute'
-import AdminPanel from './pages/AdminPanel'
-import HomeworkSupportPage from './pages/HomeworkSupportPage'
-import LoginPage from './pages/LoginPage'
-import './App.css'
-import HomeworkSupportTimeSelection from './pages/HomeworkSupportTimeSelection'
-import HomeworkSupportInvitation from './pages/HomeworkSupportInvitation'
-import HomeworkSupportConfirmation from './pages/HomeworkSupportConfirmation'
-function AdminPanelRoute() {
-  const { user } = useAuth()
+// Homework support bookings are in the Gem AI portal now. This address only
+// sends old links and bookmarks there.
+const PORTAL_URL = 'https://gemai.gemkidsacademy.com.au/'
 
-  return <AdminPanel loggedInUser={user} />
-}
-
-function App() {
+export default function App() {
   return (
-    <AuthProvider>
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<LoginPage />} />
-
-          {/* Public Homework Support Parent Form */}
-          <Route
-            path="/homework-support"
-            element={<HomeworkSupportPage />}
-          />
-
-          {/* Protected Admin Area */}
-          <Route element={<ProtectedRoute />}>
-            <Route
-              path="/AdminPanel"
-              element={<AdminPanelRoute />}
-            />
-          </Route>
-          <Route
-            path="/homework-support/invitation"
-            element={<HomeworkSupportInvitation />}
-          />
-          <Route
-            path="/homework-support/time-selection"
-            element={<HomeworkSupportTimeSelection />}
-          />
-          <Route
-          path="/homework-support/confirmation"
-          element={<HomeworkSupportConfirmation />}
-        />
-          <Route
-            path="*"
-            element={<Navigate to="/" replace />}
-          />
-        </Routes>
-      </BrowserRouter>
-    </AuthProvider>
+    <main className="moved">
+      <h1>Homework support has moved</h1>
+      <p>
+        Parents can now book homework support in the Gem AI portal. Log in with
+        the email address the centre has for you.
+      </p>
+      <a className="main-link" href={PORTAL_URL}>Go to the Gem AI portal</a>
+      <p>
+        Centre staff: <a href={`${PORTAL_URL}admin`}>open the admin portal</a>
+      </p>
+    </main>
   )
 }
-
-export default App
